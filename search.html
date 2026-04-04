@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find a Charger – OWL Media Charge</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">⚡ OWL<span class="accent">Charge</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html" class="active">Find Charger</a></li>
+    <li><a href="dashboard.html">Owner Dashboard</a></li>
+    <li><a href="login.html" class="btn-nav">Login</a></li>
+    <li><a href="register.html" class="btn-nav btn-primary">Register</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>🔍 Find EV Chargers</h1>
+    <p>Search chargers near your location. Book a slot and charge your vehicle.</p>
+  </div>
+</div>
+
+<div class="search-section">
+  <div class="container">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by city or area (e.g. Mumbai, Bandra...)"/>
+      <select id="typeSelect">
+        <option value="">All Types</option>
+        <option value="fast">Fast Charger</option>
+        <option value="level">Level 2</option>
+        <option value="dc">DC Fast</option>
+      </select>
+      <button class="btn btn-glow" onclick="loadSearchResults(document.getElementById('searchInput').value, document.getElementById('typeSelect').value)">Search</button>
+    </div>
+
+    <div class="charger-grid" id="searchResults">
+      <div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:60px 0;">
+        Loading chargers...
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

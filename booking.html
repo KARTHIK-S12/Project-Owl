@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Charger – OWL Media Charge</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">⚡ OWL<span class="accent">Charge</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Find Charger</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="login.html" class="btn-nav">Login</a></li>
+  </ul>
+</nav>
+
+<div class="booking-page">
+  <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--white);margin-bottom:8px;">📅 Book Charging Slot</h1>
+  <p style="color:var(--text-muted);margin-bottom:32px;">Confirm your slot and pay after charging.</p>
+
+  <!-- Charger Summary -->
+  <div class="booking-summary">
+    <h3>Charger Details</h3>
+    <div class="summary-row">
+      <span class="label">Owner</span>
+      <span class="value" id="chargerName">—</span>
+    </div>
+    <div class="summary-row">
+      <span class="label">Location</span>
+      <span class="value" id="chargerLocation">—</span>
+    </div>
+    <div class="summary-row">
+      <span class="label">Charger Type</span>
+      <span class="value" id="chargerType">—</span>
+    </div>
+    <div class="summary-row">
+      <span class="label">Rate</span>
+      <span class="value" id="chargerPrice">—</span>
+    </div>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="auth-card" style="max-width:100%;">
+    <h2 style="font-size:1.3rem;margin-bottom:8px;">Select Your Slot</h2>
+    <p class="auth-sub">Choose date, time, and duration to calculate total cost.</p>
+
+    <div id="bookingAlert" class="alert"></div>
+
+    <form id="bookingForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" name="date" id="bookingDate" required/>
+        </div>
+        <div class="form-group">
+          <label>Start Time</label>
+          <input type="time" name="time" id="bookingTime" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Duration (hours)</label>
+        <select name="hours" id="hours">
+          <option value="1">1 Hour</option>
+          <option value="2">2 Hours</option>
+          <option value="3">3 Hours</option>
+          <option value="4">4 Hours</option>
+          <option value="5">5 Hours</option>
+          <option value="6">6 Hours</option>
+        </select>
+      </div>
+
+      <!-- Total -->
+      <div class="booking-summary" style="margin-bottom:20px;">
+        <div class="summary-row total">
+          <span class="label" style="font-weight:700;color:var(--text);">Total Amount</span>
+          <span class="value" id="totalAmount">₹50</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-glow btn-full">Confirm Booking &amp; Pay</button>
+    </form>
+
+    <p style="text-align:center;color:var(--text-muted);font-size:0.82rem;margin-top:16px;">
+      💳 Payment is collected after charging is complete. UPI / Cash accepted.
+    </p>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <a href="search.html" style="color:var(--text-muted);font-size:0.88rem;">← Back to Search</a>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Set min date to today
+  document.getElementById("bookingDate").min = new Date().toISOString().split("T")[0];
+</script>
+</body>
+</html>

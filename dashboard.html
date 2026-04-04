@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Owner Dashboard – OWL Media Charge</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">⚡ OWL<span class="accent">Charge</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Find Charger</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="login.html" class="btn-nav">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <h1>⚡ Owner Dashboard</h1>
+    <p>Manage your chargers, view bookings, and track earnings.</p>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="steps-grid" style="margin-bottom:32px;">
+    <div class="step-card" style="text-align:center;">
+      <div class="step-num">3</div>
+      <p style="color:var(--text-muted);font-size:0.88rem;">Active Chargers</p>
+    </div>
+    <div class="step-card" style="text-align:center;">
+      <div class="step-num">12</div>
+      <p style="color:var(--text-muted);font-size:0.88rem;">Total Bookings</p>
+    </div>
+    <div class="step-card" style="text-align:center;">
+      <div class="step-num" style="font-size:2rem;">₹2,400</div>
+      <p style="color:var(--text-muted);font-size:0.88rem;">Total Earnings</p>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="dashboard-tabs">
+    <button class="tab-btn active" onclick="switchTab('myChargers', this)">My Chargers</button>
+    <button class="tab-btn" onclick="switchTab('addCharger', this)">+ Add Charger</button>
+    <button class="tab-btn" onclick="switchTab('myBookings', this)">My Bookings</button>
+  </div>
+
+  <!-- Tab: My Chargers -->
+  <div class="tab-content active" id="myChargers">
+    <div class="my-chargers-list">
+      <div class="my-charger-item">
+        <div>
+          <h4>Bandra West Charger</h4>
+          <p>📍 Mumbai · Fast Charger · ₹50/hr · 8AM–10PM</p>
+        </div>
+        <div class="charger-actions">
+          <button class="btn-sm">Edit</button>
+          <button class="btn-sm danger">Remove</button>
+        </div>
+      </div>
+      <div class="my-charger-item">
+        <div>
+          <h4>Home Level 2 Charger</h4>
+          <p>📍 Andheri East, Mumbai · Level 2 · ₹30/hr · All Day</p>
+        </div>
+        <div class="charger-actions">
+          <button class="btn-sm">Edit</button>
+          <button class="btn-sm danger">Remove</button>
+        </div>
+      </div>
+      <div class="my-charger-item">
+        <div>
+          <h4>Office Parking DC Fast</h4>
+          <p>📍 BKC, Mumbai · DC Fast · ₹70/hr · 9AM–7PM</p>
+        </div>
+        <div class="charger-actions">
+          <button class="btn-sm">Edit</button>
+          <button class="btn-sm danger">Remove</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Add Charger -->
+  <div class="tab-content" id="addCharger">
+    <div class="auth-card" style="max-width:100%;margin:0;">
+      <h2 style="font-size:1.4rem;margin-bottom:8px;">Add New Charging Station</h2>
+      <p class="auth-sub">Fill in your charger details. Travelers will be able to find and book it.</p>
+
+      <div id="chargerAlert" class="alert"></div>
+
+      <form id="addChargerForm">
+        <div class="form-group">
+          <label>Full Address / Location</label>
+          <input type="text" name="location" placeholder="e.g. 12, SV Road, Bandra West, Mumbai - 400050" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price per Hour (₹)</label>
+            <input type="number" name="price" placeholder="50" min="10" max="500" required/>
+          </div>
+          <div class="form-group">
+            <label>Charger Type</label>
+            <select name="type" required>
+              <option value="">Select Type</option>
+              <option value="Level 2">Level 2 (Slow)</option>
+              <option value="Fast Charger">Fast Charger (AC)</option>
+              <option value="DC Fast">DC Fast Charger</option>
+              <option value="Type 2">Type 2 Connector</option>
+              <option value="CCS">CCS Combo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Availability Hours</label>
+          <input type="text" name="availability" placeholder="e.g. 8AM - 10PM or All Day / 24x7"/>
+        </div>
+        <div class="form-group">
+          <label>Additional Notes (Optional)</label>
+          <textarea name="notes" placeholder="Parking info, access instructions, contact info..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-glow btn-full">Add Charger</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tab: My Bookings -->
+  <div class="tab-content" id="myBookings">
+    <div class="my-chargers-list">
+      <div class="my-charger-item">
+        <div>
+          <h4>Booking #1042</h4>
+          <p>User: Amit K. · Charger: Bandra West · 2 hrs · ₹100 · <span style="color:var(--green)">Completed</span></p>
+        </div>
+        <span style="color:var(--text-muted);font-size:0.85rem;">Today, 10:00 AM</span>
+      </div>
+      <div class="my-charger-item">
+        <div>
+          <h4>Booking #1041</h4>
+          <p>User: Sneha R. · Charger: Office DC Fast · 1 hr · ₹70 · <span style="color:orange">Upcoming</span></p>
+        </div>
+        <span style="color:var(--text-muted);font-size:0.85rem;">Today, 3:00 PM</span>
+      </div>
+      <div class="my-charger-item">
+        <div>
+          <h4>Booking #1039</h4>
+          <p>User: Raj M. · Charger: Home Level 2 · 3 hrs · ₹90 · <span style="color:var(--green)">Completed</span></p>
+        </div>
+        <span style="color:var(--text-muted);font-size:0.85rem;">Yesterday, 6:00 PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+function switchTab(tabId, btn) {
+  document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+}
+</script>
+</body>
+</html>

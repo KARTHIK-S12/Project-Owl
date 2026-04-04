@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OWL Media Charge – EV Charging Platform</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="owl-logo">⚡</span> OWL<span class="accent"> Media EV</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="search.html">Find Charger</a></li>
+    <li><a href="dashboard.html">Owner Dashboard</a></li>
+    <li><a href="login.html" class="btn-nav">Login</a></li>
+    <li><a href="register.html" class="btn-nav btn-primary">Register</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Green Mobility Platform</div>
+    <h1>Charge Your EV,<br/><span class="hero-accent">Anywhere in India</span></h1>
+    <p class="hero-sub">Connect with nearby EV charger owners. Book a slot, charge your vehicle, and pay seamlessly. Earn money by sharing your charger.</p>
+    <div class="hero-actions">
+      <a href="search.html" class="btn btn-glow">Find a Charger →</a>
+      <a href="register.html" class="btn btn-outline">List My Charger</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">1,200+</span><span class="stat-label">Chargers Listed</span></div>
+      <div class="stat"><span class="stat-num">8,000+</span><span class="stat-label">Happy Users</span></div>
+      <div class="stat"><span class="stat-num">₹50/hr</span><span class="stat-label">Avg. Price</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="ev-card">
+      <div class="ev-card-top">
+        <span class="ev-icon">🔋</span>
+        <span class="ev-status charging">● Charging</span>
+      </div>
+      <div class="ev-bar-wrap">
+        <div class="ev-bar"><div class="ev-bar-fill" style="width:72%"></div></div>
+        <span>72% — 2h 15m left</span>
+      </div>
+      <div class="ev-location">📍 Bandra West, Mumbai</div>
+      <div class="ev-price">₹50/hr · Fast Charger</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2>Simple. Fast. Green.</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">📝</div>
+        <h3>Register</h3>
+        <p>Create your account as an EV user or a charger owner in minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">🔍</div>
+        <h3>Search</h3>
+        <p>Find chargers near your location. Filter by price, type, and availability.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">📅</div>
+        <h3>Book</h3>
+        <p>Select a time slot and confirm your booking instantly.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">💳</div>
+        <h3>Pay</h3>
+        <p>Pay based on hours used. Transparent pricing, no hidden fees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CHARGERS -->
+<section class="featured">
+  <div class="container">
+    <div class="section-label">Nearby Chargers</div>
+    <h2>Available Right Now</h2>
+    <div class="charger-grid" id="chargerGrid">
+      <!-- Populated by JS -->
+    </div>
+    <div class="center-btn">
+      <a href="search.html" class="btn btn-glow">View All Chargers →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>Own an EV Charger?</h2>
+      <p>List it on OWL Charge and start earning money when you're not using it.</p>
+      <a href="register.html" class="btn btn-white">Start Earning Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand">⚡ OWL<span class="accent">Charge</span></div>
+        <p>India's peer-to-peer EV charging network. Powering green mobility.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="search.html">Find Charger</a></li>
+          <li><a href="dashboard.html">Owner Dashboard</a></li>
+          <li><a href="bookings.html">My Bookings</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 OWL Media Charge. Built for India's EV Revolution.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
